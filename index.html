@@ -404,27 +404,27 @@
                 </div>
                 <h3>UniPrompt-CL: Efficient Single-Inference Continual Learning for Medical Image Classification</h3>
                 <p class="highlight-summary">
-                  A lightweight domain continual learner that keeps adapting as hospitals and devices change — without storing
-                  any past data, using one backbone and one forward pass.
+                  UniPrompt-CL adapts to new hospitals and imaging devices without reusing past patient images.
+                  The first five layers of a frozen DINOv2-B backbone share one prompt pool. Each layer computes its own prompt weights during a single forward pass.
                 </p>
                 <dl class="pmr">
                   <div>
                     <dt>Problem</dt>
-                    <dd>Prompt-based continual learning needs an extra backbone pass just to pick prompts, and per-layer prompt pools are highly redundant.</dd>
+                    <dd>OS-Prompt maintains separate pools for five layers. On medical images, prompts in matching slots across layers were highly similar.</dd>
                   </div>
                   <div>
                     <dt>Approach</dt>
-                    <dd>A single prompt pool shared by every ViT layer, so prompt selection and prediction happen in one pass; each new domain adds only 20% more prompts.</dd>
+                    <dd>For each new domain, we freeze existing prompts and add 100 (20% of the initial 500). A selection loss encourages the model to use new prompts early in training.</dd>
                   </div>
                   <div>
                     <dt>Outcome</dt>
-                    <dd>Best accuracy and lowest forgetting on diabetic retinopathy, at a fraction of the training cost. Limits on heterogeneous DomainNet are reported, too.</dd>
+                    <dd>At a fixed prompt budget, sharing reduced forgetting by about 9 percentage points on both diabetic retinopathy and skin cancer but increased it by 3 points on DomainNet.</dd>
                   </div>
                 </dl>
                 <ul class="metrics">
-                  <li><strong>+2.0%p</strong><span>accuracy vs. strongest<br />same-backbone method</span></li>
-                  <li><strong>0.079</strong><span>average forgetting<br />(lowest evaluated)</span></li>
-                  <li><strong>¼</strong><span>training GFLOPs<br />of CODA-Prompt</span></li>
+                  <li><strong>84.4%</strong><span>average accuracy on diabetic retinopathy<br />+2.0 pp vs. CODA-Prompt</span></li>
+                  <li><strong>7.9 pp</strong><span>average forgetting on<br />diabetic retinopathy</span></li>
+                  <li><strong>33.5%</strong><span>fewer GFLOPs per training step<br />vs. OS-Prompt</span></li>
                 </ul>
                 <div class="highlight-foot">
                   <ul class="tags"><li>Continual learning</li><li>Prompt tuning</li><li>ViT / DINOv2</li><li>Medical imaging</li></ul>
